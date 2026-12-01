@@ -1,0 +1,317 @@
+Suspicious Parent Child Relationship
+
+datasource: sysmon
+
+timestamp: 12/01/2026 03:57:29.568
+
+event.code: 1
+
+host.name: win-3450
+
+process.name: nslookup.exe
+
+process.pid: 6604
+
+process.parent.pid: 3728
+
+process.parent.name: powershell.exe
+
+process.command_line: "C:\Windows\system32\nslookup.exe" AFBLAwQUAAAACAC9oC5XHhlO5R8AAA.haz4rdw4re.io
+
+process.working_directory: C:\Users\michael.ascot\downloads\exfiltration\
+
+event.action: Process Create (rule: ProcessCreate)
+
+    =========================================
+
+Soc External /Ticket
+
+Investigation Summary:
+
+A high-severity suspicious parent-child relationship alert was detected on host win-3450. Sysmon Event ID 1 identified powershell.exe as the parent process of nslookup.exe (PID 6604).
+
+The process executed a DNS lookup involving a suspicious-looking domain, haz4rdw4re.io, and an unusual encoded-looking subdomain. The process working directory was C:\Users\michael.ascot\downloads\exfiltration\, which further increases suspicion.
+
+This activity may indicate malicious PowerShell execution, suspicious DNS communication, or potential DNS-based data exfiltration.
+
+Recommended Actions:
+_--------------------
+
+Investigate PowerShell process PID 3728 and its execution history.
+
+Review DNS and network traffic associated with the suspicious domain.
+
+Investigate files in the suspicious working directory.
+
+Correlate related security alerts on the endpoint.
+
+Isolate the host if warranted by the incident response policy.
+
+Escalate to the Incident Response team.
+
+Disposition: Suspicious activity – investigation required. Not classified as a false positive based on currently available evidence. 
+
+
+=========================================================================================================
+
+
+Network drive mapped to a local drive
+--------------------------------------
+
+Description : A network drive was mapped to a local drive. Normally, this is not a cause for concern, but investigate 
+              further to determine if it is malicious.
+datasource: sysmon
+
+timestamp: 12/01/2026 05:27:34.284
+
+event.code: 1
+
+host.name: win-3450
+
+process.name: net.exe
+
+process.pid: 5784
+
+process.parent.pid: 3728
+
+process.parent.name: powershell.exe
+
+process.command_line: "C:\Windows\system32\net.exe" use Z: \\FILESRV-01\SSF-FinancialRecords
+
+process.working_directory: C:\Users\michael.ascot\downloads\
+
+event.action: Process Create (rule: ProcessCreate)
+
+
+Soc External / Ticket id 
+=====================
+Time of Activity:  Dec 1, 2026, 05:27:34
+
+List of Affected Entities:
+- Host: win-3450
+- Process: net.exe
+- Parent process: powershell.exe
+- Network share: \\FILESRV-01\SSF-FinancialRecords
+- Mapped drive: Z:
+- User directory: C:\Users\michael.ascot\downloads\
+Reason for Classifying as True Positive: The network drive was mapped to sensitive financial records using PowerShell from the Downloads directory, which is suspicious and may indicate unauthorized access.
+
+Reason for Escalating the Alert: The mapped drive contains sensitive financial records, and the activity may indicate potential data theft or unauthorized access.
+
+Recommended Remediation Actions:
+- Verify whether the user authorized this activity.
+- Disconnect the mapped network drive if unauthorized.
+- Investigate PowerShell activity and related processes.
+- Check for any files copied or accessed.
+- Escalate to the security team for further investigation.
+List of Attack Indicators:
+- net.exe
+- powershell.exe
+- Z:
+- \\FILESRV-01\SSF-FinancialRecords
+- Working directory: C:\Users\michael.ascot\downloads\
+=========================================================================================================================================
+
+1035  Suspicious email from external domain.
+--------------------------------------------------
+Description : A suspicious email was received from an external sender with an unusual top level domain. Note from SOC Lead: This detection rule still needs fine-tuning.
+datasource: email
+
+timestamp: 12/01/2026 05:32:09.284
+subject: Time Traveling Hat Adventure Explore Ancient Lands for Cheap
+sender: josephine@gmail.com
+recipient: contact@tryhatme.com
+attachment: None
+content: Travel through time and experience the evolution of hats from ancient Egypt to futuristic Mars Only 500 per ticket
+direction: inbound
+
+Closing : False Postive 
+Reason : Time of Activity: 12/01/2026 05:32:09.284
+List of Related Entities: 
+Reason for Classifying as False Positive: FP (False Positive) – The email contains promotional content about a hat adventure, has no attachment, and shows no clear phishing 
+                                          indicators beyond being an external email.
+
+
+===============================================================================================================================================================================================
+1034   Suspicious Parent Child Relationship
+-------------------------------------------
+Description  : A suspicious process with an uncommon parent-child relationship was detected in your environment.
+datasource: sysmon
+timestamp: 12/01/2026 05:29:35.284
+event.code: 1
+host.name: win-3450
+process.name: nslookup.exe
+process.pid: 3648
+process.parent.pid: 3728
+process.parent.name: powershell.exe
+process.command_line: "C:\Windows\system32\nslookup.exe" RmYjEyNGZiMTY1NjZlfQ==.haz4rdw4re.io
+process.working_directory: C:\Users\michael.ascot\downloads\
+event.action: Process Create (rule: ProcessCreate)
+
+Soc external / Ticket
+-=======================
+
+Time of Activity:  Dec 1, 2026, 05:29:35
+
+List of Affected Entities:
+- Host: win-3450
+- Process: nslookup.exe
+- Parent process: powershell.exe
+- Domain: haz4rdw4re.io
+- User directory: C:\Users\michael.ascot\downloads\
+Reason for Classifying as True Positive: nslookup.exe was executed by PowerShell from the Downloads folder to query a suspicious encoded domain, which may indicate
+                                        malicious DNS activity or command-and-control communication.
+Reason for Escalating the Alert: The suspicious domain may be associated with malware or command-and-control communication.
+
+Recommended Remediation Actions:
+- Investigate PowerShell activity.
+- Block the suspicious domain if confirmed malicious.
+- Scan the host for malware.
+- Check for additional suspicious DNS queries.
+- Isolate the host if malicious activity is confirmed.
+List of Attack Indicators:
+- nslookup.exe
+- powershell.exe
+- haz4rdw4re.io
+- RmYjEyNGZiMTY1NjZlfQ==.haz4rdw4re.io
+- C:\Users\michael.ascot\downloads\
+
+=====================================================================================================================================================
+1033  Suspicious Parent Child Relationship   (Sevierty /- High)
+---------------------------------------------------------------------
+Description : A suspicious process with an uncommon parent-child relationship was detected in your environment.
+datasource: sysmon
+timestamp: 12/01/2026 05:29:35.284
+event.code: 1
+host.name: win-3450
+process.name: nslookup.exe
+process.pid: 370
+process.parent.pid: 3728
+process.parent.name: powershell.exe
+process.command_line: "C:\Windows\system32\nslookup.exe" VEhNezE0OTczMjFmNGY2ZjA1OWE1Mm.haz4rdw4re.io
+process.working_directory: C:\Users\michael.ascot\downloads\
+event.action: Process Create (rule: ProcessCreate)
+
+Soc External / Ticket 
+==============================
+Time of Activity: Dec 1, 2026, 05:29:35
+List of Affected Entities:
+Host: win-3450
+Process: nslookup.exe
+Parent process: powershell.exe
+Domain: haz4rdw4re.io
+Working directory: C:\Users\michael.ascot\downloads\
+Reason for Classifying as True Positive: PowerShell executed nslookup.exe to query a suspicious domain containing an encoded string, indicating possible malicious DNS activity.
+Reason for Escalating the Alert: Repeated DNS queries to a suspicious domain may indicate malware activity or command-and-control communication.
+Recommended Remediation Actions:
+Investigate PowerShell activity.
+Block the suspicious domain.
+Scan the host for malware.
+Check for additional suspicious DNS queries.
+Isolate the host if malicious activity is confirmed.
+List of Attack Indicators:
+nslookup.exe
+powershell.exe
+haz4rdw4re.io
+VEhNezE0OTczMjFmNGY2ZjA1OWE1Mm.haz4rdw4re.io
+C:\Users\michael.ascot\downloads\
+==========================================================================================================================================================================
+1024    Network drive disconnected from a local drive  (Sevierty - Medium)
+------------------------------------------------------------------------------
+Description: A network drive was disconnected from a local drive. Normally, this is not a cause for concern, but investigate further to determine if it is malicious.
+datasource: sysmon
+timestamp: 12/01/2026 05:28:32.284
+event.code: 1
+host.name: win-3450
+process.name: net.exe
+process.pid: 8004
+process.parent.pid: 3728
+process.parent.name: powershell.exe
+process.command_line: "C:\Windows\system32\net.exe" use Z: /delete
+process.working_directory: C:\Users\michael.ascot\downloads\
+event.action: Process Create (rule: ProcessCreate)
+
+Soc External / Ticekt
+
+
+
+
+
+======================================================================================================================================================================
+
+1021   Suspicious Parent Child Relationship (sevierty - Low)
+==================================================================
+Description : A suspicious process with an uncommon parent-child relationship was detected in your environment.
+datasource: sysmon
+timestamp: 12/01/2026 05:26:50.284
+event.code: 1
+host.name: win-3451
+process.name: taskhostw.exe
+process.pid: 3870
+process.parent.pid: 3531
+process.parent.name: svchost.exe
+process.command_line: taskhostw.exe KEYROAMING
+process.working_directory: C:\Windows\system32\
+event.action: Process Create (rule: ProcessCreate)
+
+Closing False Postive 
+=========================
+Comments : These alert was Trigger the  Parent Child Relationship was detected by win-3450 by Sysmon Process Creation, the process identifier process.name: taskhostw.exe
+luanched by parent svchost.exe so it is a legitimate activity so  we closing Fasle postive
+=  =============================================================================================================================================================================
+1020 Powershell Script in Downloads Folder.      Execution  (Severity -Low)
+
+Description : A powershell script was created in the Downloads folder.
+datasource: sysmon
+
+timestamp: 12/01/2026 05:25:39.284
+
+event.code: 11
+
+host.name: win-3450
+
+process.name: powershell.exe
+
+process.pid: 9060
+
+event.action: File created (rule: FileCreate)
+
+file.path: C:\Users\michael.ascot\Downloads\PowerView.ps1
+
+
+Soc external / Ticket 
+=================================
+Time of Activity: Dec 1, 2026, 05:25:39
+
+List of Affected Entities:
+- Host: win-3450
+- Process: powershell.exe
+- File: PowerView.ps1
+- File path: C:\Users\michael.ascot\Downloads\PowerView.ps1
+Reason for Classifying as True Positive: PowerView.ps1 was created in the Downloads folder and is commonly used for Active Directory reconnaissance, indicating possible suspicious activity.
+
+Reason for Escalating the Alert: The script may be used to gather Active Directory information and could indicate unauthorized reconnaissance.
+
+Recommended Remediation Actions:
+- Investigate the PowerShell activity.
+- Check whether the script was executed.
+- Scan the file for malicious content.
+- Remove or quarantine the script if unauthorized.
+- Investigate related alerts on the host.
+List of Attack Indicators:
+- powershell.exe
+- PowerView.ps1
+- C:\Users\michael.ascot\Downloads\
+- Host: win-3450
+
+=============================================================================================================================================================================================================
+
+
+
+
+
+
+
+
+
+
